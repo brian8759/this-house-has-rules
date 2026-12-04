@@ -1,0 +1,49 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   style.css  —  This House Has Rules
+   Shell only: the game renders on a single 480×270 pixel canvas.
+   image-rendering: pixelated ensures nearest-neighbor upscaling.
+   No gradients, no fonts, no external resources on stage.
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #0d1229;   /* C.ink — same as canvas dead-zone */
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+/* ── CANVAS ── */
+#game-canvas {
+  display: block;
+  /* Scale to fill the viewport while preserving 16:9 aspect ratio */
+  width:  min(100vw, 177.7778vh);   /* 177.78 = 100 * 16/9 */
+  height: min(100vh, 56.25vw);      /*  56.25 = 100 *  9/16 */
+  /* Crisp pixel upscale — NO anti-aliasing, NO smoothing */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+  cursor: default;
+  outline: none;
+}
+
+#game-canvas:focus-visible {
+  outline: 2px solid #2ec4b6;
+  outline-offset: 2px;
+}
+
+/* ── ACCESSIBILITY UTILITIES ── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

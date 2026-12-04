@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0d1229">
+  <title>This House Has Rules</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--
+    Accessibility: screen-reader live region.
+    Every beat is narrated here as a plain state sentence.
+    Visual-only channels (cloud, sky band) are aria-hidden and compensated here.
+  -->
+  <div id="aria-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="status"    class="sr-only" role="status"></div>
+
+  <!--
+    The entire game renders on one 480×270 pixel canvas,
+    scaled to fill the viewport with image-rendering: pixelated.
+    No HTML outside this canvas carries game state.
+  -->
+  <canvas
+    id="game-canvas"
+    width="480"
+    height="270"
+    tabindex="0"
+    role="application"
+    aria-label="This House Has Rules — use keyboard 1–4 to pick tricks, Enter to advance"
+  ></canvas>
+
+  <!-- Content data (all copy — zero hardcoded story text in game.js) -->
+  <script src="content.js"></script>
+  <!-- Game engine (state, resolver, renderer) -->
+  <script src="game.js"></script>
+
+</body>
+</html>
